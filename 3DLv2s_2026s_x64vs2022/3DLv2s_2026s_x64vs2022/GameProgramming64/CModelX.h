@@ -1,13 +1,14 @@
 #pragma once
 #ifndef CMODELX_H	//インクルードガード
 #define CMODELX_H
-
+class CMesh;	// CMeshクラスの宣言
 #define MODEL_FILE "res\\sample.blend.x"	//入力ファイル名 \は￥
 
 //領域解放をマクロ化
 #define SAFE_DELETE_ARRAY(a) { if(a) delete[] a; a = nullptr;}
 #include <vector>	//vectorクラスのインクルード（動的配列）
 #include "CMatrix.h"	//マトリクスクラスのインクルード
+#include "CVector.h"
 class CModelX;		// CModelXクラスの宣言
 class CModelXFrame;	// CModelXFrameクラスの宣言
 
@@ -19,6 +20,7 @@ class CModelX
 {
 	friend CModelXFrame;
 public:
+	char* Token();
 	~CModelX();
 	//ノードの読み飛ばし
 	void SkipNode();
@@ -28,6 +30,7 @@ public:
 	//ファイル読み込み
 	void Load(const char* file);
 private:
+	CMesh* mpMesh;	//Meshデータ
 	std::vector<CModelXFrame*> mFrame;  //フレームの配列
 	//cが区切り文字ならtrueを返す
 	bool IsDelimiter(char c);
@@ -47,5 +50,22 @@ private:
 	CMatrix mTransformMatrix;  //変換行列
 	char* mpName;   //フレーム名前
 	int mIndex;  //フレーム番号
+	CMesh* mpMesh;
+};
+
+//CMeshクラスの定義
+class CMesh
+{
+public:
+
+	//コンストラクタ
+	CMesh();
+	//デストラクタ
+	~CMesh();
+	//読み込み処理
+	void Init(CModelX* model);
+private:
+	int mVertexNum;	//頂点数
+	CVector* mpVertex;	//頂点データ
 };
 #endif
