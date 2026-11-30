@@ -92,6 +92,14 @@ CModelXFrame::CModelXFrame(CModelX* model)
 			mChild.push_back(
 				new CModelXFrame(model));
 		}
+		else if (strcmp(model->mToken, "FrameTransformMatrix") == 0)
+		{
+			model->GetToken(); // {
+			for (int i = 0; i < mTransformMatrix.Size(); i++) {
+				mTransformMatrix.M()[i] = atof(model->GetToken());
+			}
+			model->GetToken(); // }
+		}
 		else {
 			//ã‹LˆÈŠO‚Ì—v‘f‚Í“Ç‚Ý”ò‚Î‚·
 			model->SkipNode();
@@ -99,6 +107,12 @@ CModelXFrame::CModelXFrame(CModelX* model)
 	}
 #ifdef _DEBUG
 	printf("%s\n", mpName);
+	for (int i = 0; i < mTransformMatrix.Size(); i++) {
+		printf("%10f", mTransformMatrix.M()[i]);
+		if ((i + 1) % 4 == 0) {
+			printf("\n");
+		}
+	}
 #endif
 }
 /*
