@@ -1,17 +1,22 @@
 using UnityEngine;
 
+[RequireComponent(typeof(CharacterController))]
 public class PlayerMove : MonoBehaviour
 {
     public float moveSpeed = 5.0f; // 移動スピード
     public float mouseSensitivity = 2.0f; // マウス感度
+    public float gravity = -9.81f; // 重力
 
     private float rotationX = 0f;
     private float rotationY = 0f;
+    private CharacterController controller;
+    private Vector3 velocity;
 
     void Start()
     {
         // プレイ中にマウスカーソルを画面中央に固定して非表示にする
         Cursor.lockState = CursorLockMode.Locked;
+        controller = GetComponent<CharacterController>();
     }
 
     void Update()
@@ -33,6 +38,15 @@ public class PlayerMove : MonoBehaviour
         Vector3 move = transform.right * x + transform.forward * z;
         move.y = 0; // 上下移動の固定
 
-        transform.position += move.normalized * moveSpeed * Time.deltaTime;
+        // 壁をすり抜けない移動処理
+        controller.Move(move.normalized * moveSpeed * Time.deltaTime);
+
+        // 重力処理（床に接地させる）
+        if (controller.isGrounded && velocity.y < 0)
+        {
+            velocity.y = -2f;
+        }
+        velocity.y += gravity * Time.deltaTime;
+        controller.Move(velocity * Time.deltaTime);
     }
 }

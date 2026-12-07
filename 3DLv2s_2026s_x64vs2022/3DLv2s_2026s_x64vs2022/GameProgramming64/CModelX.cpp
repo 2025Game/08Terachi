@@ -268,6 +268,12 @@ void CMesh::Init(CModelX* model)
 		mpVertex[i].Y(atof(model->GetToken()));
 		mpVertex[i].Z(atof(model->GetToken()));
 	}
+#ifdef _DEBUG
+	printf("VertexNum:%d\n", mVertexNum);
+	for (int i = 0; i < mVertexNum; i++) {
+		printf("%10f %10f %10f\n", mpVertex[i].X(), mpVertex[i].Y(), mpVertex[i].Z());
+	}
+#endif
 #endif
 }
 
